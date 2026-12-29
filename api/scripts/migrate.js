@@ -1,5 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { pool, tx } from "../src/db.js";
+if (!process.env.DATABASE_URL)
+  throw Error("DATABASE_URL is required to run database migrations");
 try {
   await tx(pool, async (c) => {
     await c.query("SELECT pg_advisory_xact_lock(711337)");
