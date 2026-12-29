@@ -1,0 +1,30 @@
+
+
+/* ---------------- Fooda landing (brand + motion) ---------------- */
+.fooda-landing { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #111; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; }
+.fl-btn-gold { background: #F5B700; color: #111; box-shadow: 0 10px 24px rgba(245, 183, 0, 0.35); transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.fl-btn-gold:hover { background: #FFC21A; transform: translateY(-1px); box-shadow: 0 14px 30px rgba(245, 183, 0, 0.45); }
+.fl-btn-gold:active { transform: translateY(0) scale(0.98); }
+
+@keyframes fl-live { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+.fl-live { animation: fl-live 1.6s ease-out infinite; }
+@keyframes fl-ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.1); opacity: 0; } }
+.fl-ping { transform-box: fill-box; transform-origin: center; animation: fl-ping 1.8s ease-out infinite; }
+@keyframes fl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+.fl-bob { animation: fl-bob .5s ease-in-out infinite; }
+@keyframes fl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.fl-float-a { animation: fl-float 5s ease-in-out infinite; }
+.fl-float-b { animation: fl-float 6s ease-in-out -2s infinite; }
+@keyframes fl-marquee { to { transform: translateX(-50%); } }
+.fl-marquee { animation: fl-marquee 38s linear infinite; }
+.fl-marquee:hover { animation-play-state: paused; }
+@keyframes fl-road { to { stroke-dashoffset: -56; } }
+.fl-road { animation: fl-road 1.4s linear infinite; }
+.fl-img-fallback { display: flex; align-items: center; justify-content: center; background: #F5B700; }
+.fl-img-fallback::after { content: attr(data-initial); font-size: 44px; font-weight: 800; color: #111; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-live, .fl-ping, .fl-bob, .fl-float-a, .fl-float-b, .fl-marquee, .fl-road { animation: none !important; }
+  html { scroll-behavior: auto; }
+}

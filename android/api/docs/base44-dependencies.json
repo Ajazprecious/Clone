@@ -1,0 +1,1321 @@
+{
+  "source": "foodanaija.zip",
+  "references": [
+    {
+      "file": "src/Layout.jsx",
+      "line": 34
+    },
+    {
+      "file": "src/Layout.jsx",
+      "line": 38
+    },
+    {
+      "file": "src/Layout.jsx",
+      "line": 97
+    },
+    {
+      "file": "src/Layout.jsx",
+      "line": 119
+    },
+    {
+      "file": "src/Layout.jsx",
+      "line": 194
+    },
+    {
+      "file": "src/Layout.jsx",
+      "line": 236
+    },
+    {
+      "file": "src/Layout.jsx",
+      "line": 270
+    },
+    {
+      "file": "src/hooks/usePlatformSettings.js",
+      "line": 20
+    },
+    {
+      "file": "src/lib/notifyCustomer.js",
+      "line": 9
+    },
+    {
+      "file": "src/lib/notifyCustomer.js",
+      "line": 16
+    },
+    {
+      "file": "src/lib/notifyCustomer.js",
+      "line": 23
+    },
+    {
+      "file": "src/lib/trackAbandonedCart.js",
+      "line": 20
+    },
+    {
+      "file": "src/lib/trackAbandonedCart.js",
+      "line": 36
+    },
+    {
+      "file": "src/lib/trackAbandonedCart.js",
+      "line": 43
+    },
+    {
+      "file": "src/lib/trackAbandonedCart.js",
+      "line": 63
+    },
+    {
+      "file": "src/lib/AuthContext.jsx",
+      "line": 4
+    },
+    {
+      "file": "src/lib/AuthContext.jsx",
+      "line": 94
+    },
+    {
+      "file": "src/lib/AuthContext.jsx",
+      "line": 119
+    },
+    {
+      "file": "src/lib/AuthContext.jsx",
+      "line": 122
+    },
+    {
+      "file": "src/lib/AuthContext.jsx",
+      "line": 128
+    },
+    {
+      "file": "src/lib/NavigationTracker.jsx",
+      "line": 45
+    },
+    {
+      "file": "src/lib/PageNotFound.jsx",
+      "line": 14
+    },
+    {
+      "file": "src/pages/CustomerSettings.jsx",
+      "line": 80
+    },
+    {
+      "file": "src/pages/CustomerSettings.jsx",
+      "line": 83
+    },
+    {
+      "file": "src/pages/CustomerSettings.jsx",
+      "line": 91
+    },
+    {
+      "file": "src/pages/CustomerSettings.jsx",
+      "line": 98
+    },
+    {
+      "file": "src/pages/CustomerSettings.jsx",
+      "line": 110
+    },
+    {
+      "file": "src/pages/CustomerSettings.jsx",
+      "line": 120
+    },
+    {
+      "file": "src/pages/CustomerSettings.jsx",
+      "line": 130
+    },
+    {
+      "file": "src/pages/CustomerSettings.jsx",
+      "line": 142
+    },
+    {
+      "file": "src/pages/CustomerSettings.jsx",
+      "line": 144
+    },
+    {
+      "file": "src/pages/CustomerSettings.jsx",
+      "line": 201
+    },
+    {
+      "file": "src/pages/OrderConfirmation.jsx",
+      "line": 37
+    },
+    {
+      "file": "src/pages/Chefs.jsx",
+      "line": 15
+    },
+    {
+      "file": "src/pages/SuperAdminReports.jsx",
+      "line": 30
+    },
+    {
+      "file": "src/pages/SuperAdminReports.jsx",
+      "line": 37
+    },
+    {
+      "file": "src/pages/SuperAdminReports.jsx",
+      "line": 43
+    },
+    {
+      "file": "src/pages/SuperAdminReports.jsx",
+      "line": 48
+    },
+    {
+      "file": "src/pages/SuperAdminReports.jsx",
+      "line": 53
+    },
+    {
+      "file": "src/pages/SuperAdminReports.jsx",
+      "line": 58
+    },
+    {
+      "file": "src/pages/SuperAdminReports.jsx",
+      "line": 63
+    },
+    {
+      "file": "src/pages/SuperAdminBroadcast.jsx",
+      "line": 31
+    },
+    {
+      "file": "src/pages/SuperAdminBroadcast.jsx",
+      "line": 37
+    },
+    {
+      "file": "src/pages/SuperAdminBroadcast.jsx",
+      "line": 42
+    },
+    {
+      "file": "src/pages/SuperAdminBroadcast.jsx",
+      "line": 48
+    },
+    {
+      "file": "src/pages/CustomerHome.jsx",
+      "line": 49
+    },
+    {
+      "file": "src/pages/CustomerHome.jsx",
+      "line": 52
+    },
+    {
+      "file": "src/pages/CustomerHome.jsx",
+      "line": 64
+    },
+    {
+      "file": "src/pages/CustomerHome.jsx",
+      "line": 79
+    },
+    {
+      "file": "src/pages/CustomerHome.jsx",
+      "line": 81
+    },
+    {
+      "file": "src/pages/CustomerHome.jsx",
+      "line": 94
+    },
+    {
+      "file": "src/pages/CustomerHome.jsx",
+      "line": 114
+    },
+    {
+      "file": "src/pages/CustomerHome.jsx",
+      "line": 196
+    },
+    {
+      "file": "src/pages/CustomerHome.jsx",
+      "line": 310
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 56
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 64
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 70
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 76
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 82
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 95
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 123
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 132
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 147
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 151
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 154
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 166
+    },
+    {
+      "file": "src/pages/SuperAdminRestaurants.jsx",
+      "line": 180
+    },
+    {
+      "file": "src/pages/Home.jsx",
+      "line": 11
+    },
+    {
+      "file": "src/pages/Home.jsx",
+      "line": 12
+    },
+    {
+      "file": "src/pages/Home.jsx",
+      "line": 20
+    },
+    {
+      "file": "src/pages/Home.jsx",
+      "line": 26
+    },
+    {
+      "file": "src/pages/Home.jsx",
+      "line": 27
+    },
+    {
+      "file": "src/pages/Home.jsx",
+      "line": 35
+    },
+    {
+      "file": "src/pages/SuperAdminDrinkOrders.jsx",
+      "line": 23
+    },
+    {
+      "file": "src/pages/SuperAdminDrinkOrders.jsx",
+      "line": 25
+    },
+    {
+      "file": "src/pages/SuperAdminDrinkOrders.jsx",
+      "line": 32
+    },
+    {
+      "file": "src/pages/Cart.jsx",
+      "line": 70
+    },
+    {
+      "file": "src/pages/SuperAdminFeeSettings.jsx",
+      "line": 30
+    },
+    {
+      "file": "src/pages/SuperAdminFeeSettings.jsx",
+      "line": 36
+    },
+    {
+      "file": "src/pages/SuperAdminFeeSettings.jsx",
+      "line": 41
+    },
+    {
+      "file": "src/pages/SuperAdminFeeSettings.jsx",
+      "line": 58
+    },
+    {
+      "file": "src/pages/SuperAdminFeeSettings.jsx",
+      "line": 60
+    },
+    {
+      "file": "src/pages/RiderHome.jsx",
+      "line": 20
+    },
+    {
+      "file": "src/pages/RiderHome.jsx",
+      "line": 23
+    },
+    {
+      "file": "src/pages/RiderHome.jsx",
+      "line": 38
+    },
+    {
+      "file": "src/pages/OrderHistory.jsx",
+      "line": 117
+    },
+    {
+      "file": "src/pages/OrderHistory.jsx",
+      "line": 120
+    },
+    {
+      "file": "src/pages/OrderHistory.jsx",
+      "line": 130
+    },
+    {
+      "file": "src/pages/OrderHistory.jsx",
+      "line": 143
+    },
+    {
+      "file": "src/pages/OrderHistory.jsx",
+      "line": 145
+    },
+    {
+      "file": "src/pages/OrderHistory.jsx",
+      "line": 157
+    },
+    {
+      "file": "src/pages/RestaurantSetup.jsx",
+      "line": 54
+    },
+    {
+      "file": "src/pages/RestaurantSetup.jsx",
+      "line": 59
+    },
+    {
+      "file": "src/pages/RestaurantSetup.jsx",
+      "line": 64
+    },
+    {
+      "file": "src/pages/RestaurantSetup.jsx",
+      "line": 73
+    },
+    {
+      "file": "src/pages/RestaurantSetup.jsx",
+      "line": 103
+    },
+    {
+      "file": "src/pages/RestaurantSetup.jsx",
+      "line": 128
+    },
+    {
+      "file": "src/pages/RiderDelivery.jsx",
+      "line": 35
+    },
+    {
+      "file": "src/pages/RiderDelivery.jsx",
+      "line": 36
+    },
+    {
+      "file": "src/pages/RiderDelivery.jsx",
+      "line": 43
+    },
+    {
+      "file": "src/pages/RiderDelivery.jsx",
+      "line": 49
+    },
+    {
+      "file": "src/pages/RiderDelivery.jsx",
+      "line": 57
+    },
+    {
+      "file": "src/pages/RiderDelivery.jsx",
+      "line": 85
+    },
+    {
+      "file": "src/pages/RiderDelivery.jsx",
+      "line": 90
+    },
+    {
+      "file": "src/pages/Checkout.jsx",
+      "line": 79
+    },
+    {
+      "file": "src/pages/Checkout.jsx",
+      "line": 81
+    },
+    {
+      "file": "src/pages/Checkout.jsx",
+      "line": 93
+    },
+    {
+      "file": "src/pages/Checkout.jsx",
+      "line": 129
+    },
+    {
+      "file": "src/pages/Checkout.jsx",
+      "line": 336
+    },
+    {
+      "file": "src/pages/Checkout.jsx",
+      "line": 370
+    },
+    {
+      "file": "src/pages/DashboardOrders.jsx",
+      "line": 51
+    },
+    {
+      "file": "src/pages/DashboardOrders.jsx",
+      "line": 54
+    },
+    {
+      "file": "src/pages/DashboardOrders.jsx",
+      "line": 61
+    },
+    {
+      "file": "src/pages/DashboardOrders.jsx",
+      "line": 67
+    },
+    {
+      "file": "src/pages/DashboardOrders.jsx",
+      "line": 75
+    },
+    {
+      "file": "src/pages/DashboardOrders.jsx",
+      "line": 85
+    },
+    {
+      "file": "src/pages/SuperAdminMessages.jsx",
+      "line": 31
+    },
+    {
+      "file": "src/pages/SuperAdminMessages.jsx",
+      "line": 38
+    },
+    {
+      "file": "src/pages/SuperAdminMessages.jsx",
+      "line": 44
+    },
+    {
+      "file": "src/pages/SuperAdminMessages.jsx",
+      "line": 50
+    },
+    {
+      "file": "src/pages/ChefDetail.jsx",
+      "line": 31
+    },
+    {
+      "file": "src/pages/ChefDetail.jsx",
+      "line": 37
+    },
+    {
+      "file": "src/pages/ChefDetail.jsx",
+      "line": 46
+    },
+    {
+      "file": "src/pages/ChefDetail.jsx",
+      "line": 48
+    },
+    {
+      "file": "src/pages/ChefDetail.jsx",
+      "line": 51
+    },
+    {
+      "file": "src/pages/DashboardAnalytics.jsx",
+      "line": 32
+    },
+    {
+      "file": "src/pages/DashboardAnalytics.jsx",
+      "line": 35
+    },
+    {
+      "file": "src/pages/DashboardAnalytics.jsx",
+      "line": 42
+    },
+    {
+      "file": "src/pages/DashboardAnalytics.jsx",
+      "line": 48
+    },
+    {
+      "file": "src/pages/DashboardAnalytics.jsx",
+      "line": 54
+    },
+    {
+      "file": "src/pages/AdminLiveChat.jsx",
+      "line": 24
+    },
+    {
+      "file": "src/pages/AdminLiveChat.jsx",
+      "line": 31
+    },
+    {
+      "file": "src/pages/AdminLiveChat.jsx",
+      "line": 38
+    },
+    {
+      "file": "src/pages/AdminLiveChat.jsx",
+      "line": 66
+    },
+    {
+      "file": "src/pages/AdminLiveChat.jsx",
+      "line": 82
+    },
+    {
+      "file": "src/pages/AdminLiveChat.jsx",
+      "line": 102
+    },
+    {
+      "file": "src/pages/DashboardHome.jsx",
+      "line": 39
+    },
+    {
+      "file": "src/pages/DashboardHome.jsx",
+      "line": 42
+    },
+    {
+      "file": "src/pages/DashboardHome.jsx",
+      "line": 51
+    },
+    {
+      "file": "src/pages/DashboardHome.jsx",
+      "line": 57
+    },
+    {
+      "file": "src/pages/DashboardHome.jsx",
+      "line": 75
+    },
+    {
+      "file": "src/pages/DashboardHome.jsx",
+      "line": 82
+    },
+    {
+      "file": "src/pages/DashboardHome.jsx",
+      "line": 97
+    },
+    {
+      "file": "src/pages/DashboardHome.jsx",
+      "line": 110
+    },
+    {
+      "file": "src/pages/SuperAdminPromoBanners.jsx",
+      "line": 30
+    },
+    {
+      "file": "src/pages/SuperAdminPromoBanners.jsx",
+      "line": 40
+    },
+    {
+      "file": "src/pages/SuperAdminPromoBanners.jsx",
+      "line": 45
+    },
+    {
+      "file": "src/pages/SuperAdminPromoBanners.jsx",
+      "line": 50
+    },
+    {
+      "file": "src/pages/SuperAdminPromoBanners.jsx",
+      "line": 62
+    },
+    {
+      "file": "src/pages/SuperAdminPromoBanners.jsx",
+      "line": 71
+    },
+    {
+      "file": "src/pages/SuperAdminPromoBanners.jsx",
+      "line": 76
+    },
+    {
+      "file": "src/pages/SuperAdminPromoBanners.jsx",
+      "line": 115
+    },
+    {
+      "file": "src/pages/DeleteAccount.jsx",
+      "line": 26
+    },
+    {
+      "file": "src/pages/DeleteAccount.jsx",
+      "line": 29
+    },
+    {
+      "file": "src/pages/DeleteAccount.jsx",
+      "line": 51
+    },
+    {
+      "file": "src/pages/DeleteAccount.jsx",
+      "line": 58
+    },
+    {
+      "file": "src/pages/DeleteAccount.jsx",
+      "line": 69
+    },
+    {
+      "file": "src/pages/SuperAdminUsers.jsx",
+      "line": 44
+    },
+    {
+      "file": "src/pages/SuperAdminUsers.jsx",
+      "line": 52
+    },
+    {
+      "file": "src/pages/SuperAdminUsers.jsx",
+      "line": 58
+    },
+    {
+      "file": "src/pages/SuperAdminUsers.jsx",
+      "line": 64
+    },
+    {
+      "file": "src/pages/SuperAdminUsers.jsx",
+      "line": 79
+    },
+    {
+      "file": "src/pages/SuperAdminUsers.jsx",
+      "line": 95
+    },
+    {
+      "file": "src/pages/SuperAdminUsers.jsx",
+      "line": 311
+    },
+    {
+      "file": "src/pages/OAuthConsent.jsx",
+      "line": 48
+    },
+    {
+      "file": "src/pages/SuperAdminOrders.jsx",
+      "line": 55
+    },
+    {
+      "file": "src/pages/SuperAdminOrders.jsx",
+      "line": 63
+    },
+    {
+      "file": "src/pages/SuperAdminOrders.jsx",
+      "line": 69
+    },
+    {
+      "file": "src/pages/SuperAdminOrders.jsx",
+      "line": 75
+    },
+    {
+      "file": "src/pages/SuperAdminOrders.jsx",
+      "line": 81
+    },
+    {
+      "file": "src/pages/SuperAdminOrders.jsx",
+      "line": 97
+    },
+    {
+      "file": "src/pages/SuperAdminOrders.jsx",
+      "line": 118
+    },
+    {
+      "file": "src/pages/LiveChat.jsx",
+      "line": 54
+    },
+    {
+      "file": "src/pages/LiveChat.jsx",
+      "line": 73
+    },
+    {
+      "file": "src/pages/LiveChat.jsx",
+      "line": 87
+    },
+    {
+      "file": "src/pages/LiveChat.jsx",
+      "line": 95
+    },
+    {
+      "file": "src/pages/LiveChat.jsx",
+      "line": 122
+    },
+    {
+      "file": "src/pages/LiveChat.jsx",
+      "line": 132
+    },
+    {
+      "file": "src/pages/LiveChat.jsx",
+      "line": 145
+    },
+    {
+      "file": "src/pages/LiveChat.jsx",
+      "line": 188
+    },
+    {
+      "file": "src/pages/SuperAdminDashboard.jsx",
+      "line": 35
+    },
+    {
+      "file": "src/pages/SuperAdminDashboard.jsx",
+      "line": 43
+    },
+    {
+      "file": "src/pages/SuperAdminDashboard.jsx",
+      "line": 49
+    },
+    {
+      "file": "src/pages/SuperAdminDashboard.jsx",
+      "line": 56
+    },
+    {
+      "file": "src/pages/SuperAdminDashboard.jsx",
+      "line": 63
+    },
+    {
+      "file": "src/pages/SuperAdminDashboard.jsx",
+      "line": 70
+    },
+    {
+      "file": "src/pages/SuperAdminDashboard.jsx",
+      "line": 104
+    },
+    {
+      "file": "src/pages/DashboardSettings.jsx",
+      "line": 47
+    },
+    {
+      "file": "src/pages/DashboardSettings.jsx",
+      "line": 50
+    },
+    {
+      "file": "src/pages/DashboardSettings.jsx",
+      "line": 58
+    },
+    {
+      "file": "src/pages/DashboardSettings.jsx",
+      "line": 67
+    },
+    {
+      "file": "src/pages/DashboardSettings.jsx",
+      "line": 93
+    },
+    {
+      "file": "src/pages/DashboardSettings.jsx",
+      "line": 107
+    },
+    {
+      "file": "src/pages/DashboardSettings.jsx",
+      "line": 118
+    },
+    {
+      "file": "src/pages/DashboardSettings.jsx",
+      "line": 461
+    },
+    {
+      "file": "src/pages/ChefSetup.jsx",
+      "line": 28
+    },
+    {
+      "file": "src/pages/ChefSetup.jsx",
+      "line": 31
+    },
+    {
+      "file": "src/pages/ChefSetup.jsx",
+      "line": 50
+    },
+    {
+      "file": "src/pages/ChefSetup.jsx",
+      "line": 57
+    },
+    {
+      "file": "src/pages/Notifications.jsx",
+      "line": 36
+    },
+    {
+      "file": "src/pages/Notifications.jsx",
+      "line": 38
+    },
+    {
+      "file": "src/pages/Notifications.jsx",
+      "line": 43
+    },
+    {
+      "file": "src/pages/Notifications.jsx",
+      "line": 55
+    },
+    {
+      "file": "src/pages/Notifications.jsx",
+      "line": 62
+    },
+    {
+      "file": "src/pages/SuperAdminCancelledOrders.jsx",
+      "line": 26
+    },
+    {
+      "file": "src/pages/SuperAdminCancelledOrders.jsx",
+      "line": 33
+    },
+    {
+      "file": "src/pages/SuperAdminCancelledOrders.jsx",
+      "line": 39
+    },
+    {
+      "file": "src/pages/SuperAdminCancelledOrders.jsx",
+      "line": 45
+    },
+    {
+      "file": "src/pages/SuperAdminRiderComplaints.jsx",
+      "line": 41
+    },
+    {
+      "file": "src/pages/SuperAdminRiderComplaints.jsx",
+      "line": 48
+    },
+    {
+      "file": "src/pages/SuperAdminRiderComplaints.jsx",
+      "line": 56
+    },
+    {
+      "file": "src/pages/SuperAdminRiderComplaints.jsx",
+      "line": 68
+    },
+    {
+      "file": "src/pages/RestaurantDetail.jsx",
+      "line": 45
+    },
+    {
+      "file": "src/pages/RestaurantDetail.jsx",
+      "line": 58
+    },
+    {
+      "file": "src/pages/RestaurantDetail.jsx",
+      "line": 66
+    },
+    {
+      "file": "src/pages/RestaurantDetail.jsx",
+      "line": 74
+    },
+    {
+      "file": "src/pages/RestaurantDetail.jsx",
+      "line": 82
+    },
+    {
+      "file": "src/pages/RestaurantDetail.jsx",
+      "line": 125
+    },
+    {
+      "file": "src/pages/CustomerSupport.jsx",
+      "line": 26
+    },
+    {
+      "file": "src/pages/CustomerSupport.jsx",
+      "line": 28
+    },
+    {
+      "file": "src/pages/CustomerSupport.jsx",
+      "line": 33
+    },
+    {
+      "file": "src/pages/CustomerSupport.jsx",
+      "line": 38
+    },
+    {
+      "file": "src/pages/SuperAdminChefs.jsx",
+      "line": 36
+    },
+    {
+      "file": "src/pages/SuperAdminChefs.jsx",
+      "line": 42
+    },
+    {
+      "file": "src/pages/SuperAdminChefs.jsx",
+      "line": 43
+    },
+    {
+      "file": "src/pages/SuperAdminChefs.jsx",
+      "line": 53
+    },
+    {
+      "file": "src/pages/SuperAdminChefs.jsx",
+      "line": 61
+    },
+    {
+      "file": "src/pages/SuperAdminChefs.jsx",
+      "line": 66
+    },
+    {
+      "file": "src/pages/SuperAdminChefs.jsx",
+      "line": 78
+    },
+    {
+      "file": "src/pages/SuperAdminMenuMarketing.jsx",
+      "line": 19
+    },
+    {
+      "file": "src/pages/SuperAdminMenuMarketing.jsx",
+      "line": 25
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 79
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 82
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 89
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 95
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 101
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 114
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 128
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 139
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 149
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 162
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 173
+    },
+    {
+      "file": "src/pages/DashboardMenu.jsx",
+      "line": 249
+    },
+    {
+      "file": "src/pages/SuperAdminAllMenus.jsx",
+      "line": 26
+    },
+    {
+      "file": "src/pages/SuperAdminAllMenus.jsx",
+      "line": 34
+    },
+    {
+      "file": "src/pages/SuperAdminAllMenus.jsx",
+      "line": 39
+    },
+    {
+      "file": "src/pages/SuperAdminAllMenus.jsx",
+      "line": 43
+    },
+    {
+      "file": "src/pages/Login.jsx",
+      "line": 37
+    },
+    {
+      "file": "src/pages/Login.jsx",
+      "line": 38
+    },
+    {
+      "file": "src/pages/Login.jsx",
+      "line": 45
+    },
+    {
+      "file": "src/pages/Login.jsx",
+      "line": 47
+    },
+    {
+      "file": "src/pages/Login.jsx",
+      "line": 60
+    },
+    {
+      "file": "src/pages/Login.jsx",
+      "line": 75
+    },
+    {
+      "file": "src/pages/Login.jsx",
+      "line": 87
+    },
+    {
+      "file": "src/pages/Login.jsx",
+      "line": 99
+    },
+    {
+      "file": "src/pages/Login.jsx",
+      "line": 108
+    },
+    {
+      "file": "src/pages/Login.jsx",
+      "line": 417
+    },
+    {
+      "file": "src/pages/SuperAdminPromoCode.jsx",
+      "line": 40
+    },
+    {
+      "file": "src/pages/SuperAdminPromoCode.jsx",
+      "line": 47
+    },
+    {
+      "file": "src/pages/SuperAdminPromoCode.jsx",
+      "line": 53
+    },
+    {
+      "file": "src/pages/SuperAdminPromoCode.jsx",
+      "line": 59
+    },
+    {
+      "file": "src/pages/SuperAdminPromoCode.jsx",
+      "line": 69
+    },
+    {
+      "file": "src/pages/SuperAdminPromoCode.jsx",
+      "line": 79
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 56
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 57
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 58
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 60
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 62
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 73
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 82
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 87
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 187
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 278
+    },
+    {
+      "file": "src/pages/RiderDashboard.jsx",
+      "line": 284
+    },
+    {
+      "file": "src/pages/SuperAdminSupport.jsx",
+      "line": 39
+    },
+    {
+      "file": "src/pages/SuperAdminSupport.jsx",
+      "line": 46
+    },
+    {
+      "file": "src/pages/SuperAdminSupport.jsx",
+      "line": 52
+    },
+    {
+      "file": "src/pages/SuperAdminSupport.jsx",
+      "line": 58
+    },
+    {
+      "file": "src/pages/SuperAdminDrinks.jsx",
+      "line": 31
+    },
+    {
+      "file": "src/pages/SuperAdminDrinks.jsx",
+      "line": 35
+    },
+    {
+      "file": "src/pages/SuperAdminDrinks.jsx",
+      "line": 45
+    },
+    {
+      "file": "src/pages/SuperAdminDrinks.jsx",
+      "line": 55
+    },
+    {
+      "file": "src/pages/SuperAdminRiders.jsx",
+      "line": 48
+    },
+    {
+      "file": "src/pages/SuperAdminRiders.jsx",
+      "line": 55
+    },
+    {
+      "file": "src/pages/SuperAdminRiders.jsx",
+      "line": 61
+    },
+    {
+      "file": "src/pages/SuperAdminRiders.jsx",
+      "line": 68
+    },
+    {
+      "file": "src/pages/SuperAdminRiders.jsx",
+      "line": 71
+    },
+    {
+      "file": "src/pages/SuperAdminRiders.jsx",
+      "line": 95
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 1
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 16
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 29
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 31
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 62
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 66
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 68
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 74
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 75
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 81
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 82
+    },
+    {
+      "file": "src/api/base44Client.js",
+      "line": 88
+    },
+    {
+      "file": "src/api/integrations.js",
+      "line": 6
+    },
+    {
+      "file": "src/api/integrations.js",
+      "line": 8
+    },
+    {
+      "file": "src/api/integrations.js",
+      "line": 10
+    },
+    {
+      "file": "src/api/integrations.js",
+      "line": 12
+    },
+    {
+      "file": "src/api/integrations.js",
+      "line": 14
+    },
+    {
+      "file": "src/api/integrations.js",
+      "line": 16
+    },
+    {
+      "file": "src/api/integrations.js",
+      "line": 18
+    },
+    {
+      "file": "src/api/entities.js",
+      "line": 4
+    },
+    {
+      "file": "src/api/entities.js",
+      "line": 9
+    },
+    {
+      "file": "src/components/restaurant/ReviewSection.jsx",
+      "line": 24
+    },
+    {
+      "file": "src/components/restaurant/ReviewSection.jsx",
+      "line": 33
+    },
+    {
+      "file": "src/components/restaurant/ReviewSection.jsx",
+      "line": 38
+    },
+    {
+      "file": "src/components/restaurant/ReviewSection.jsx",
+      "line": 76
+    },
+    {
+      "file": "src/components/rider/ComplaintsSheet.jsx",
+      "line": 28
+    },
+    {
+      "file": "src/components/rider/ComplaintsSheet.jsx",
+      "line": 34
+    },
+    {
+      "file": "src/components/customer/PromoModal.jsx",
+      "line": 74
+    },
+    {
+      "file": "src/components/customer/InAppNotifier.jsx",
+      "line": 45
+    },
+    {
+      "file": "src/components/customer/InAppNotifier.jsx",
+      "line": 94
+    },
+    {
+      "file": "src/components/customer/VoiceOrderModal.jsx",
+      "line": 38
+    },
+    {
+      "file": "src/components/customer/VoiceOrderModal.jsx",
+      "line": 266
+    },
+    {
+      "file": "src/components/customer/RiderRatingModal.jsx",
+      "line": 42
+    },
+    {
+      "file": "src/components/customer/HomePromoCard.jsx",
+      "line": 30
+    },
+    {
+      "file": "src/components/customer/NotificationBell.jsx",
+      "line": 12
+    },
+    {
+      "file": "src/components/customer/DrinkUpsell.jsx",
+      "line": 10
+    },
+    {
+      "file": "src/components/admin/AdminShell.jsx",
+      "line": 65
+    },
+    {
+      "file": "src/components/admin/AdminShell.jsx",
+      "line": 66
+    },
+    {
+      "file": "src/components/admin/AdminShell.jsx",
+      "line": 67
+    },
+    {
+      "file": "src/components/admin/AdminShell.jsx",
+      "line": 68
+    },
+    {
+      "file": "src/components/admin/AdminShell.jsx",
+      "line": 118
+    }
+  ]
+}

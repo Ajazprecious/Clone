@@ -1,0 +1,15 @@
+# Integration status
+
+The frontend and backend are packaged together under `web` and `api`. Root commands and the root README are authoritative; old audit documents describe the earlier exported application and should be read as source evidence.
+
+Completed: SDK/plugin removal, independent HTTP/auth client, email verification/reset pages, removal of platform consent/editor/analytics code, local brand images, API proxy and production SPA hosting, server-priced checkout, transaction-only verification, idempotent retry/recovery, scoped/paginated collection reads, dedicated order mutations, rider claims/transitions, real refund-evidence recording, invitations/role updates, uploads/read markers, support/chat, public promo projection, catalog-backed voice suggestions, template banner drafts, and browser/private-cache isolation.
+
+The server enforces ownership and monetary state. Collection helpers do not expose browser service-role privileges or translate raw `Order.create` calls. Customers cannot mutate paid status or impersonate a staff/AI sender. Admin pages are guarded before their queries mount. Rider dispatch previews omit customer contact/address details until assignment is acquired atomically.
+
+Automatic order transitions emit notifications. The frontend no longer triggers duplicate `notifyCustomer` function requests after updates. Restaurant/category/chef destructive controls were connected to deactivation rather than deleting historical references.
+
+Validation performed: frontend production build, platform-independence scan, backend integration tests and frontend HTTP-module-to-backend integration. The latter checks server pricing, order filters, role/ownership, rider claiming/delivery, user-list pagination, banner drafts and logout. All 4,588 source records and 379 historical orders now pass bundled restoration tests, including exact payload/totals preservation, repeatability, checksum rejection and legacy rider assignment handling. All 452 image references resolve to packaged local files. Source orphan references remain documented in store-data/restore-report.json. Browser tests are supplied but were blocked by an invalid browser download in this environment. Native PostgreSQL concurrency, real provider sandbox tests, mobile wrappers and a full backup restore still require staging acceptance.
+
+Remaining configuration: PostgreSQL hosting, API origin/domain and TLS, SMTP/from address, Flutterwave keys/webhook mode, optional OpenAI text support, persistent upload storage and review of source orphan references/active deliveries. No source passwords/sessions are portable. Independent Google OAuth, native push and automatic provider refunds are not implemented.
+
+Final combined dependency audit: zero high/critical production advisories; two moderate advisories remain in the inherited React Router packages. The PDF export dependency was upgraded and unused rich-text-editor dependencies removed. Review the router upgrade separately with the included browser tests.

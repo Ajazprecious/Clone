@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Foodanaija</string>
+    <string name="title_activity_main">Foodanaija</string>
+    <string name="package_name">com.base69368f4e914ed234d96b991a.app</string>
+    <string name="custom_url_scheme">com.base69368f4e914ed234d96b991a.app</string>
+</resources>

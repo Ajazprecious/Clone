@@ -1,0 +1,41 @@
+{
+  "name": "foodanaija-independent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/dev.mjs",
+    "build": "npm run build --workspace web",
+    "mobile:sync": "npm run build && cap sync",
+    "start": "node --env-file-if-exists=.env scripts/start.mjs",
+    "worker": "node --env-file-if-exists=.env api/src/worker.js",
+    "migrate": "node --env-file-if-exists=.env api/scripts/migrate.js",
+    "admin": "node --env-file-if-exists=.env api/scripts/create-admin.js",
+    "import:legacy": "node --env-file-if-exists=.env api/scripts/import-legacy.js",
+    "import:orders": "node --env-file-if-exists=.env api/scripts/import-orders.js",
+    "assets:migrate": "node --env-file-if-exists=.env api/scripts/migrate-assets.js",
+    "test": "npm test --workspace api && node --test test/client.test.mjs",
+    "test:e2e": "playwright test",
+    "check:independence": "node scripts/check-independence.mjs",
+    "restore:store": "node --env-file-if-exists=.env api/scripts/restore-store.js",
+    "test:store": "node --test api/test/store-restore.test.js"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/cli": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/ios": "^8.6.0",
+    "@playwright/test": "^1.56.0"
+  },
+  "dependencies": {
+    "@capacitor-firebase/authentication": "^8.6.0",
+    "firebase": "^12.6.0"
+  }
+}

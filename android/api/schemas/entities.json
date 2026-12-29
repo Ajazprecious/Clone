@@ -1,0 +1,1469 @@
+{
+  "Drink": {
+    "name": "Drink",
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Drink name"
+      },
+      "description": {
+        "type": "string",
+        "description": "Drink description"
+      },
+      "price": {
+        "type": "number",
+        "description": "Price in Naira"
+      },
+      "image_url": {
+        "type": "string",
+        "description": "Drink image URL"
+      },
+      "category": {
+        "type": "string",
+        "enum": [
+          "Soft Drink",
+          "Water",
+          "Juice",
+          "Energy Drink"
+        ],
+        "description": "Drink category"
+      },
+      "is_available": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether drink is available"
+      },
+      "display_order": {
+        "type": "number",
+        "default": 0,
+        "description": "Display order"
+      }
+    },
+    "required": [
+      "name",
+      "price",
+      "image_url",
+      "category"
+    ]
+  },
+  "DrinkOrder": {
+    "name": "DrinkOrder",
+    "type": "object",
+    "properties": {
+      "customer_email": {
+        "type": "string",
+        "description": "Customer email"
+      },
+      "customer_name": {
+        "type": "string",
+        "description": "Customer name"
+      },
+      "customer_phone": {
+        "type": "string",
+        "description": "Customer phone"
+      },
+      "delivery_address": {
+        "type": "string",
+        "description": "Delivery address"
+      },
+      "drinks": {
+        "type": "array",
+        "description": "Ordered drinks",
+        "items": {
+          "type": "object",
+          "properties": {
+            "drink_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "image_url": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "total": {
+        "type": "number",
+        "description": "Total amount for drinks"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "accepted",
+          "declined",
+          "delivered"
+        ],
+        "default": "pending",
+        "description": "Order status"
+      },
+      "payment_status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "paid",
+          "failed"
+        ],
+        "default": "pending"
+      },
+      "payment_reference": {
+        "type": "string",
+        "description": "Paystack payment reference"
+      },
+      "batch_order_id": {
+        "type": "string",
+        "description": "Links to main order batch"
+      }
+    },
+    "required": [
+      "customer_email",
+      "drinks",
+      "total"
+    ]
+  },
+  "RiderComplaint": {
+    "name": "RiderComplaint",
+    "type": "object",
+    "properties": {
+      "rider_id": {
+        "type": "string",
+        "description": "Rider ID"
+      },
+      "rider_name": {
+        "type": "string",
+        "description": "Rider name"
+      },
+      "rider_email": {
+        "type": "string",
+        "description": "Rider email"
+      },
+      "subject": {
+        "type": "string",
+        "description": "Complaint subject/title"
+      },
+      "message": {
+        "type": "string",
+        "description": "Complaint message"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "in_progress",
+          "resolved"
+        ],
+        "default": "pending",
+        "description": "Complaint status"
+      },
+      "admin_response": {
+        "type": "string",
+        "description": "Admin response to the complaint"
+      },
+      "responded_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "When admin responded"
+      }
+    },
+    "required": [
+      "rider_id",
+      "rider_name",
+      "rider_email",
+      "subject",
+      "message"
+    ]
+  },
+  "Chef": {
+    "name": "Chef",
+    "type": "object",
+    "properties": {
+      "owner_email": {
+        "type": "string",
+        "description": "Email of the registered chef (linked to user account)"
+      },
+      "full_name": {
+        "type": "string",
+        "description": "Chef's full name"
+      },
+      "profile_image_url": {
+        "type": "string",
+        "description": "Chef profile photo URL"
+      },
+      "bio": {
+        "type": "string",
+        "description": "Chef's bio and specialties"
+      },
+      "cuisine_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Types of cuisine the chef specializes in"
+      },
+      "capacity_examples": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Examples of what the chef can cook e.g. '2 liters of soup', 'Jollof rice for 10 people'"
+      },
+      "price_range": {
+        "type": "string",
+        "description": "Price range e.g. \u20a65,000 - \u20a650,000"
+      },
+      "city": {
+        "type": "string",
+        "enum": [
+          "Lagos",
+          "Abuja",
+          "Port Harcourt",
+          "Ibadan",
+          "Kano",
+          "Enugu",
+          "Sokoto"
+        ],
+        "description": "City where chef is based"
+      },
+      "phone": {
+        "type": "string",
+        "description": "Contact phone number"
+      },
+      "is_approved": {
+        "type": "boolean",
+        "default": false,
+        "description": "Admin approval status"
+      },
+      "is_available": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether chef is currently accepting bookings"
+      },
+      "rating": {
+        "type": "number",
+        "description": "Average rating"
+      },
+      "total_reviews": {
+        "type": "number",
+        "default": 0,
+        "description": "Total number of reviews"
+      }
+    },
+    "required": [
+      "owner_email",
+      "full_name",
+      "city",
+      "phone"
+    ]
+  },
+  "CustomerSupport": {
+    "name": "CustomerSupport",
+    "type": "object",
+    "properties": {
+      "customer_email": {
+        "type": "string",
+        "description": "Customer email"
+      },
+      "customer_name": {
+        "type": "string",
+        "description": "Customer name"
+      },
+      "subject": {
+        "type": "string",
+        "description": "Message subject/title"
+      },
+      "message": {
+        "type": "string",
+        "description": "Customer message/complaint"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "in_progress",
+          "resolved"
+        ],
+        "default": "pending",
+        "description": "Support ticket status"
+      },
+      "admin_response": {
+        "type": "string",
+        "description": "Admin response to the message"
+      },
+      "responded_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "When admin responded"
+      }
+    },
+    "required": [
+      "customer_email",
+      "customer_name",
+      "subject",
+      "message"
+    ]
+  },
+  "PromoBanner": {
+    "name": "PromoBanner",
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "description": "Banner headline"
+      },
+      "subtitle": {
+        "type": "string",
+        "description": "Banner subheading"
+      },
+      "description": {
+        "type": "string",
+        "description": "Admin's input description used to generate the banner"
+      },
+      "badge_text": {
+        "type": "string",
+        "description": "Badge label e.g. HOT DEAL, LIMITED OFFER"
+      },
+      "cta_text": {
+        "type": "string",
+        "description": "Call to action button text"
+      },
+      "bg_gradient_from": {
+        "type": "string",
+        "description": "Gradient start color hex e.g. #FF6B35"
+      },
+      "bg_gradient_to": {
+        "type": "string",
+        "description": "Gradient end color hex e.g. #F7C59F"
+      },
+      "accent_color": {
+        "type": "string",
+        "description": "Accent/highlight color hex"
+      },
+      "emoji": {
+        "type": "string",
+        "description": "Hero emoji for the banner"
+      },
+      "menu_item_id": {
+        "type": "string",
+        "description": "ID of the menu item to add to cart when clicked"
+      },
+      "menu_item_name": {
+        "type": "string",
+        "description": "Cached menu item name"
+      },
+      "menu_item_price": {
+        "type": "number",
+        "description": "Cached menu item price (discounted/actual price)"
+      },
+      "menu_item_slashed_price": {
+        "type": "number",
+        "description": "Cached original price to show crossed out"
+      },
+      "menu_item_image": {
+        "type": "string",
+        "description": "Cached menu item image URL"
+      },
+      "restaurant_id": {
+        "type": "string",
+        "description": "Restaurant ID the menu item belongs to"
+      },
+      "restaurant_name": {
+        "type": "string",
+        "description": "Restaurant name"
+      },
+      "is_active": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether this banner is published and shown to users"
+      },
+      "expires_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Optional expiry datetime"
+      }
+    },
+    "required": [
+      "title",
+      "cta_text"
+    ]
+  },
+  "ChatMessage": {
+    "name": "ChatMessage",
+    "type": "object",
+    "properties": {
+      "chat_id": {
+        "type": "string",
+        "description": "ID linking messages to a chat session"
+      },
+      "customer_email": {
+        "type": "string",
+        "description": "Customer email"
+      },
+      "customer_name": {
+        "type": "string",
+        "description": "Customer name"
+      },
+      "sender_type": {
+        "type": "string",
+        "enum": [
+          "customer",
+          "admin",
+          "ai"
+        ],
+        "description": "Who sent the message"
+      },
+      "sender_name": {
+        "type": "string",
+        "description": "Display name of sender (e.g., 'Fooda AI', admin name, customer name)"
+      },
+      "message": {
+        "type": "string",
+        "description": "Message content"
+      },
+      "is_read": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether message has been read"
+      },
+      "human_takeover": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether a human admin has taken over this chat"
+      }
+    },
+    "required": [
+      "chat_id",
+      "customer_email",
+      "sender_type",
+      "message"
+    ]
+  },
+  "MenuCategory": {
+    "name": "MenuCategory",
+    "type": "object",
+    "properties": {
+      "restaurant_id": {
+        "type": "string",
+        "description": "Reference to the restaurant"
+      },
+      "name": {
+        "type": "string",
+        "description": "Category name (e.g., Rice Dishes, Swallow, Drinks)"
+      },
+      "description": {
+        "type": "string",
+        "description": "Category description"
+      },
+      "display_order": {
+        "type": "number",
+        "default": 0,
+        "description": "Order in which to display"
+      },
+      "is_active": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "required": [
+      "restaurant_id",
+      "name"
+    ]
+  },
+  "User": {
+    "name": "User",
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "description": "Phone number"
+      }
+    },
+    "required": [
+      "phone"
+    ]
+  },
+  "AbandonedCart": {
+    "name": "AbandonedCart",
+    "type": "object",
+    "properties": {
+      "user_email": {
+        "type": "string",
+        "description": "Customer email"
+      },
+      "cart_items": {
+        "type": "array",
+        "description": "Items left in the cart",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "image_url": {
+              "type": "string"
+            },
+            "restaurant_name": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "item_count": {
+        "type": "number",
+        "default": 0,
+        "description": "Total quantity of items"
+      },
+      "total": {
+        "type": "number",
+        "default": 0,
+        "description": "Cart subtotal"
+      },
+      "restaurant_names": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Restaurant names in the cart"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "active",
+          "completed",
+          "notified"
+        ],
+        "default": "active",
+        "description": "Whether the cart is still pending, completed, or the reminder was sent"
+      }
+    },
+    "required": [
+      "user_email",
+      "cart_items",
+      "status"
+    ],
+    "rls": {
+      "read": {
+        "$or": [
+          {
+            "created_by_id": "{{user.id}}"
+          },
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          }
+        ]
+      },
+      "create": {
+        "created_by_id": "{{user.id}}"
+      },
+      "update": {
+        "$or": [
+          {
+            "created_by_id": "{{user.id}}"
+          },
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "$or": [
+          {
+            "created_by_id": "{{user.id}}"
+          },
+          {
+            "user_condition": {
+              "role": "admin"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "PlatformSettings": {
+    "name": "PlatformSettings",
+    "properties": {
+      "delivery_fee": {
+        "default": 800,
+        "description": "Flat delivery fee per restaurant in Naira",
+        "type": "number"
+      },
+      "far_zone_delivery_fee": {
+        "default": 1500,
+        "description": "Delivery fee per restaurant for the Airport and UDUS Main Campus",
+        "type": "number"
+      },
+      "vas_tier_1_fee": {
+        "default": 300,
+        "description": "Service fee for orders below vas_tier_2_min",
+        "type": "number"
+      },
+      "vas_tier_2_fee": {
+        "default": 700,
+        "description": "Service fee for orders >= vas_tier_2_min",
+        "type": "number"
+      },
+      "vas_tier_2_min": {
+        "default": 5000,
+        "description": "Minimum order amount for tier 2 service fee",
+        "type": "number"
+      },
+      "vas_tier_3_fee": {
+        "default": 1500,
+        "description": "Service fee for orders >= vas_tier_3_min",
+        "type": "number"
+      },
+      "vas_tier_3_min": {
+        "default": 10000,
+        "description": "Minimum order amount for tier 3 service fee",
+        "type": "number"
+      },
+      "vas_tier_4_fee": {
+        "default": 3000,
+        "description": "Service fee for orders >= vas_tier_4_min",
+        "type": "number"
+      },
+      "vas_tier_4_min": {
+        "default": 25000,
+        "description": "Minimum order amount for tier 4 service fee",
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "PromoCode": {
+    "name": "PromoCode",
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "Promo code string (e.g., SAVE50)"
+      },
+      "discount_type": {
+        "type": "string",
+        "enum": [
+          "percentage",
+          "fixed",
+          "free_delivery"
+        ],
+        "description": "Type of discount"
+      },
+      "discount_value": {
+        "type": "number",
+        "description": "Discount amount (percentage or fixed naira amount)"
+      },
+      "is_free_delivery": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether this code grants free delivery"
+      },
+      "max_usage": {
+        "type": "number",
+        "description": "Maximum number of times the code can be used (0 = unlimited)"
+      },
+      "current_usage": {
+        "type": "number",
+        "default": 0,
+        "description": "Current number of times code has been used"
+      },
+      "min_order_amount": {
+        "type": "number",
+        "description": "Minimum order amount to use the code"
+      },
+      "valid_from": {
+        "type": "string",
+        "format": "date-time",
+        "description": "When the promo code becomes active"
+      },
+      "valid_until": {
+        "type": "string",
+        "format": "date-time",
+        "description": "When the promo code expires"
+      },
+      "is_active": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether the promo code is currently active"
+      },
+      "description": {
+        "type": "string",
+        "description": "Description of the promo code"
+      },
+      "assigned_user_email": {
+        "type": "string",
+        "description": "If set, this code can only be used by this specific user email"
+      },
+      "is_personalised": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether this code is personalised for a single user"
+      },
+      "is_visible": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether this code is publicly available to all customers"
+      }
+    },
+    "required": [
+      "code",
+      "discount_type"
+    ]
+  },
+  "SavedAddress": {
+    "name": "SavedAddress",
+    "type": "object",
+    "properties": {
+      "user_email": {
+        "type": "string",
+        "description": "User email"
+      },
+      "label": {
+        "type": "string",
+        "description": "Address label (Home, Work, etc.)"
+      },
+      "address": {
+        "type": "string",
+        "description": "Full address"
+      },
+      "city": {
+        "type": "string"
+      },
+      "is_default": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [
+      "user_email",
+      "address"
+    ]
+  },
+  "RiderRating": {
+    "name": "RiderRating",
+    "type": "object",
+    "properties": {
+      "rider_id": {
+        "type": "string",
+        "description": "Reference to the rider"
+      },
+      "rider_name": {
+        "type": "string",
+        "description": "Rider name for display"
+      },
+      "customer_email": {
+        "type": "string",
+        "description": "Customer email"
+      },
+      "customer_name": {
+        "type": "string",
+        "description": "Customer name"
+      },
+      "order_id": {
+        "type": "string",
+        "description": "Reference to the order"
+      },
+      "rating": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 5,
+        "description": "Rating from 1 to 5 stars"
+      },
+      "comment": {
+        "type": "string",
+        "description": "Optional feedback comment"
+      }
+    },
+    "required": [
+      "rider_id",
+      "customer_email",
+      "order_id",
+      "rating"
+    ]
+  },
+  "ChefBooking": {
+    "name": "ChefBooking",
+    "type": "object",
+    "properties": {
+      "chef_id": {
+        "type": "string",
+        "description": "Reference to the chef"
+      },
+      "chef_name": {
+        "type": "string",
+        "description": "Chef name for display"
+      },
+      "customer_email": {
+        "type": "string",
+        "description": "Customer email"
+      },
+      "customer_name": {
+        "type": "string",
+        "description": "Customer name"
+      },
+      "customer_phone": {
+        "type": "string",
+        "description": "Customer phone number"
+      },
+      "delivery_address": {
+        "type": "string",
+        "description": "Address where chef will cook or deliver"
+      },
+      "booking_date": {
+        "type": "string",
+        "format": "date",
+        "description": "Date for the cooking session"
+      },
+      "booking_time": {
+        "type": "string",
+        "description": "Preferred time e.g. 12:00"
+      },
+      "meal_description": {
+        "type": "string",
+        "description": "Detailed description of what the customer wants cooked"
+      },
+      "number_of_people": {
+        "type": "number",
+        "description": "How many people the meal is for"
+      },
+      "budget": {
+        "type": "number",
+        "description": "Customer's budget in Naira"
+      },
+      "agreed_price": {
+        "type": "number",
+        "description": "Final agreed price after chef accepts"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "accepted",
+          "declined",
+          "completed",
+          "cancelled"
+        ],
+        "default": "pending",
+        "description": "Booking status"
+      },
+      "payment_status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "paid",
+          "failed"
+        ],
+        "default": "pending"
+      },
+      "payment_reference": {
+        "type": "string",
+        "description": "Paystack payment reference"
+      },
+      "notes": {
+        "type": "string",
+        "description": "Additional notes or dietary requirements"
+      }
+    },
+    "required": [
+      "chef_id",
+      "customer_email",
+      "delivery_address",
+      "booking_date",
+      "meal_description"
+    ]
+  },
+  "Restaurant": {
+    "name": "Restaurant",
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Restaurant name"
+      },
+      "owner_name": {
+        "type": "string",
+        "description": "Owner full name"
+      },
+      "owner_email": {
+        "type": "string",
+        "description": "Email of the restaurant owner"
+      },
+      "description": {
+        "type": "string",
+        "description": "Restaurant bio/description"
+      },
+      "logo_url": {
+        "type": "string",
+        "description": "Restaurant logo image URL"
+      },
+      "cover_image_url": {
+        "type": "string",
+        "description": "Restaurant cover/banner image"
+      },
+      "address": {
+        "type": "string",
+        "description": "Physical address"
+      },
+      "city": {
+        "type": "string",
+        "enum": [
+          "Lagos",
+          "Abuja",
+          "Port Harcourt",
+          "Ibadan",
+          "Kano",
+          "Enugu",
+          "Sokoto"
+        ],
+        "description": "City location"
+      },
+      "phone": {
+        "type": "string",
+        "description": "Contact phone number"
+      },
+      "email": {
+        "type": "string",
+        "description": "Contact email"
+      },
+      "opening_time": {
+        "type": "string",
+        "description": "Opening time (e.g., 08:00)"
+      },
+      "closing_time": {
+        "type": "string",
+        "description": "Closing time (e.g., 22:00)"
+      },
+      "is_open": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether restaurant is currently accepting orders"
+      },
+      "is_approved": {
+        "type": "boolean",
+        "default": false,
+        "description": "Admin approval status"
+      },
+      "rating": {
+        "type": "number",
+        "description": "Average rating"
+      },
+      "total_reviews": {
+        "type": "number",
+        "default": 0,
+        "description": "Total number of reviews"
+      },
+      "delivery_fee": {
+        "type": "number",
+        "default": 800,
+        "description": "Delivery fee in Naira"
+      },
+      "min_order": {
+        "type": "number",
+        "default": 1000,
+        "description": "Minimum order amount"
+      },
+      "delivery_time": {
+        "type": "string",
+        "default": "30-45 mins",
+        "description": "Estimated delivery time"
+      },
+      "cuisine_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Types of cuisine offered"
+      }
+    },
+    "required": [
+      "name",
+      "owner_name",
+      "address",
+      "city"
+    ]
+  },
+  "Order": {
+    "name": "Order",
+    "properties": {
+      "accepted_at": {
+        "description": "Timestamp when rider accepted the delivery",
+        "format": "date-time",
+        "type": "string"
+      },
+      "amount_paid": {
+        "description": "Amount paid by customer",
+        "type": "number"
+      },
+      "batch_order_id": {
+        "description": "Batch ID linking multiple orders from same customer",
+        "type": "string"
+      },
+      "customer_email": {
+        "description": "Customer email",
+        "type": "string"
+      },
+      "customer_name": {
+        "description": "Customer name",
+        "type": "string"
+      },
+      "customer_phone": {
+        "description": "Customer phone",
+        "type": "string"
+      },
+      "delivery_address": {
+        "description": "Delivery address",
+        "type": "string"
+      },
+      "delivery_fee": {
+        "description": "Delivery fee",
+        "type": "number"
+      },
+      "delivery_status": {
+        "default": "unassigned",
+        "description": "Delivery tracking status",
+        "enum": [
+          "unassigned",
+          "assigned",
+          "picked_up",
+          "on_the_way",
+          "delivered"
+        ],
+        "type": "string"
+      },
+      "items": {
+        "description": "Ordered items",
+        "items": {
+          "properties": {
+            "image_url": {
+              "type": "string"
+            },
+            "item_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number"
+            },
+            "quantity": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "notes": {
+        "description": "Special instructions",
+        "type": "string"
+      },
+      "payment_method": {
+        "description": "Payment method",
+        "enum": [
+          "card",
+          "transfer",
+          "ussd",
+          "cash"
+        ],
+        "type": "string"
+      },
+      "payment_reference": {
+        "description": "Payment reference",
+        "type": "string"
+      },
+      "payment_status": {
+        "default": "pending",
+        "enum": [
+          "pending",
+          "initiated",
+          "paid",
+          "failed"
+        ],
+        "type": "string"
+      },
+      "promo_code": {
+        "description": "Applied promo code string",
+        "type": "string"
+      },
+      "promo_code_id": {
+        "description": "ID of the applied promo code",
+        "type": "string"
+      },
+      "refunded": {
+        "default": false,
+        "description": "Whether a cancelled order has been refunded to the customer",
+        "type": "boolean"
+      },
+      "refunded_at": {
+        "description": "When the order was marked as refunded",
+        "format": "date-time",
+        "type": "string"
+      },
+      "refunded_by": {
+        "description": "Email of the admin who marked the refund",
+        "type": "string"
+      },
+      "restaurant_accepted_at": {
+        "description": "When the restaurant accepted the order (starts the live delivery timer)",
+        "format": "date-time",
+        "type": "string"
+      },
+      "restaurant_id": {
+        "description": "Reference to the restaurant",
+        "type": "string"
+      },
+      "restaurant_name": {
+        "description": "Restaurant name for display",
+        "type": "string"
+      },
+      "rider_id": {
+        "description": "Assigned rider ID",
+        "type": "string"
+      },
+      "rider_name": {
+        "description": "Rider name for display",
+        "type": "string"
+      },
+      "service_fee": {
+        "description": "Value-added service fee",
+        "type": "number"
+      },
+      "status": {
+        "default": "pending",
+        "description": "Order status",
+        "enum": [
+          "pending",
+          "accepted",
+          "declined",
+          "delivered",
+          "cancelled"
+        ],
+        "type": "string"
+      },
+      "subtotal": {
+        "description": "Subtotal before fees",
+        "type": "number"
+      },
+      "total": {
+        "description": "Total amount",
+        "type": "number"
+      },
+      "total_restaurants_in_batch": {
+        "description": "Total restaurants in this batch order",
+        "type": "number"
+      }
+    },
+    "required": [
+      "restaurant_id",
+      "customer_email",
+      "items",
+      "total"
+    ],
+    "type": "object"
+  },
+  "Rider": {
+    "name": "Rider",
+    "type": "object",
+    "properties": {
+      "full_name": {
+        "type": "string",
+        "description": "Rider's full name"
+      },
+      "email": {
+        "type": "string",
+        "description": "Rider's email"
+      },
+      "phone": {
+        "type": "string",
+        "description": "Rider's phone number"
+      },
+      "vehicle_type": {
+        "type": "string",
+        "enum": [
+          "motorcycle",
+          "bicycle",
+          "car"
+        ],
+        "description": "Type of vehicle"
+      },
+      "vehicle_number": {
+        "type": "string",
+        "description": "Vehicle registration number"
+      },
+      "is_active": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether rider is currently active"
+      },
+      "is_available": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether rider is available for new deliveries"
+      },
+      "total_deliveries": {
+        "type": "number",
+        "default": 0,
+        "description": "Total completed deliveries"
+      },
+      "rating": {
+        "type": "number",
+        "default": 5,
+        "description": "Rider rating"
+      }
+    },
+    "required": [
+      "full_name",
+      "email",
+      "phone"
+    ]
+  },
+  "Message": {
+    "name": "Message",
+    "type": "object",
+    "properties": {
+      "restaurant_id": {
+        "type": "string",
+        "description": "Target restaurant ID"
+      },
+      "restaurant_name": {
+        "type": "string",
+        "description": "Restaurant name for reference"
+      },
+      "title": {
+        "type": "string",
+        "description": "Message title/subject"
+      },
+      "content": {
+        "type": "string",
+        "description": "Message content"
+      },
+      "is_read": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether message has been read"
+      },
+      "sent_by": {
+        "type": "string",
+        "description": "Admin who sent the message"
+      }
+    },
+    "required": [
+      "restaurant_id",
+      "title",
+      "content"
+    ]
+  },
+  "MenuItem": {
+    "name": "MenuItem",
+    "type": "object",
+    "properties": {
+      "restaurant_id": {
+        "type": "string",
+        "description": "Reference to the restaurant"
+      },
+      "category_id": {
+        "type": "string",
+        "description": "Reference to the menu category"
+      },
+      "name": {
+        "type": "string",
+        "description": "Item name"
+      },
+      "description": {
+        "type": "string",
+        "description": "Item description"
+      },
+      "price": {
+        "type": "number",
+        "description": "Actual/discounted price in Naira"
+      },
+      "slashed_price": {
+        "type": "number",
+        "description": "Original price that will be shown crossed out (optional). If set, this is the old price and 'price' is the discounted price."
+      },
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Product image URLs (at least 2 recommended)"
+      },
+      "is_available": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether item is currently available"
+      },
+      "is_popular": {
+        "type": "boolean",
+        "default": false,
+        "description": "Mark as popular item"
+      },
+      "is_promo": {
+        "type": "boolean",
+        "default": false,
+        "description": "Mark as promotional item for Best Orders"
+      },
+      "promo_start_date": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "const": ""
+          }
+        ],
+        "description": "Promo start date and time"
+      },
+      "promo_end_date": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "const": ""
+          }
+        ],
+        "description": "Promo end date and time"
+      },
+      "preparation_time": {
+        "type": "string",
+        "description": "Estimated prep time"
+      }
+    },
+    "required": [
+      "restaurant_id",
+      "category_id",
+      "name",
+      "price"
+    ]
+  },
+  "Notification": {
+    "name": "Notification",
+    "properties": {
+      "is_read": {
+        "default": false,
+        "description": "Whether notification has been read",
+        "type": "boolean"
+      },
+      "link": {
+        "description": "In-app page to open when tapped, e.g. OrderHistory or RestaurantDetail?id=...",
+        "type": "string"
+      },
+      "message": {
+        "description": "Notification message",
+        "type": "string"
+      },
+      "metadata": {
+        "description": "Additional notification data like image URLs",
+        "properties": {
+          "image_url": {
+            "description": "Image to display in notification",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order_id": {
+        "description": "Related order ID",
+        "type": "string"
+      },
+      "restaurant_id": {
+        "description": "Related restaurant ID",
+        "type": "string"
+      },
+      "title": {
+        "description": "Notification title",
+        "type": "string"
+      },
+      "type": {
+        "description": "Notification type",
+        "enum": [
+          "order_placed",
+          "order_accepted",
+          "order_declined",
+          "rider_assigned",
+          "order_picked_up",
+          "order_on_the_way",
+          "order_delivered",
+          "order_cancelled",
+          "restaurant_open",
+          "restaurant_closed",
+          "promo"
+        ],
+        "type": "string"
+      },
+      "user_email": {
+        "description": "Customer email",
+        "type": "string"
+      }
+    },
+    "required": [
+      "user_email",
+      "title",
+      "message",
+      "type"
+    ],
+    "type": "object"
+  },
+  "Review": {
+    "name": "Review",
+    "type": "object",
+    "properties": {
+      "restaurant_id": {
+        "type": "string",
+        "description": "Reference to the restaurant"
+      },
+      "restaurant_name": {
+        "type": "string",
+        "description": "Restaurant name for display"
+      },
+      "customer_email": {
+        "type": "string",
+        "description": "Customer email"
+      },
+      "customer_name": {
+        "type": "string",
+        "description": "Customer name"
+      },
+      "rating": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 5,
+        "description": "Rating from 1 to 5 stars"
+      },
+      "comment": {
+        "type": "string",
+        "description": "Review comment"
+      },
+      "order_id": {
+        "type": "string",
+        "description": "Reference to the order (optional)"
+      }
+    },
+    "required": [
+      "restaurant_id",
+      "customer_email",
+      "rating"
+    ]
+  }
+}

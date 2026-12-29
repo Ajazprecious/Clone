@@ -1,0 +1,4 @@
+import {readdir,readFile} from 'node:fs/promises';
+const roots=['web/src','web/public','web/index.html','web/vite.config.js','web/package.json','api/src','api/scripts','api/package.json','package-lock.json'];
+const forbidden=/@base44|base44\.(?:app|com)|base44:runtime|base44-prod|VITE_BASE44|base69368f4e|asServiceRole/i;const errors=[];
+async function inspect(p){let entries;try{entries=await readdir(p,{withFileTypes:true})}catch{if(/\.(jsx?|tsx?|json|html|svg|css|mjs)$/.test(p)){const text=await readFile(p,'utf8');if(forbidden.test(text))errors.push(p)}return}for(const e of entries)if(e.name!=='node_modules')await inspect(p+'/'+e.name)}for(const p of roots)await inspect(p);if(errors.length){console.error('Legacy platform references remain:',errors);process.exit(1)}console.log('Independence check passed: no SDK, platform URLs, service-role browser client, or hosted asset references in application code/configuration.');

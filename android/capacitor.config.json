@@ -1,0 +1,14 @@
+{
+  "appId": "com.base69368f4e914ed234d96b991a.app",
+  "appName": "Foodanaija",
+  "webDir": "web/dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": false,
+      "providers": ["google.com"]
+    }
+  }
+}

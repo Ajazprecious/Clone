@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "152911330881",
+    "project_id": "foodanaija-5edcb",
+    "storage_bucket": "foodanaija-5edcb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:152911330881:android:89f6d2995bbcb46f32d0c0",
+        "android_client_info": {
+          "package_name": "com.base69368f4e914ed234d96b991a.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "152911330881-heu3mo2d11jantunc399gacjo4kp50g6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmN-j83AjrLjWiODk5L0dNIMIoG1kKy3o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "152911330881-heu3mo2d11jantunc399gacjo4kp50g6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
