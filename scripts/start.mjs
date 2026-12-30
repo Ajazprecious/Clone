@@ -23,4 +23,8 @@ const run = (file) =>
     );
   });
 await run("api/scripts/migrate.js");
+// One-time staging owner bootstrap. Clear ADMIN_EMAIL and ADMIN_PASSWORD
+// from the Render environment immediately after the account is created.
+if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD)
+  await run("api/scripts/create-admin.js");
 await import("../api/src/server.js");

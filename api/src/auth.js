@@ -109,9 +109,12 @@ export function authRoutes(db, config, firebaseTokenVerifier) {
     }
     return getAuth(app).verifyIdToken(idToken);
   }
+  // Staging can explicitly bypass email delivery so test registrations work
+  // without production SMTP. Keep this disabled on the live deployment.
   const skipDevVerification =
-    config.NODE_ENV === "development" &&
-    config.DEV_SKIP_EMAIL_VERIFICATION === "true";
+    (config.NODE_ENV === "development" &&
+      config.DEV_SKIP_EMAIL_VERIFICATION === "true") ||
+    config.STAGING_SKIP_EMAIL_VERIFICATION === "true";
   r.get("/firebase/config", (req, res) => {
     const firebaseConfig =
       config.FIREBASE_WEB_API_KEY &&
