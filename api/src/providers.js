@@ -11,6 +11,7 @@ export function flutterwave(config, { fetchImpl = fetch } = {}) {
       headers: {
         Authorization: "Bearer " + secret,
         "Content-Type": "application/json",
+        Accept: "application/json",
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
       signal: AbortSignal.timeout(20000),
@@ -22,13 +23,17 @@ export function flutterwave(config, { fetchImpl = fetch } = {}) {
       /no transaction|not found|not yet/i.test(result.message || "")
     )
       fail(409, "Payment has not completed yet");
-    if (!response.ok || result.status !== "success")
+    if (!response.ok || result.status !== "success") {
+      const providerMessage =
+        typeof result.message === "string" ? result.message.trim().slice(0, 180) : "";
       fail(
         502,
         "Flutterwave request failed (" +
           response.status +
-          "). Check the v3 secret key and payment settings.",
+          "). " +
+          (providerMessage || "Check the v3 secret key and payment settings."),
       );
+    }
     return result.data;
   }
 
@@ -48,12 +53,33 @@ export function flutterwave(config, { fetchImpl = fetch } = {}) {
   return {
     async createHostedPayment(body) {
       const payment = await request("/payments", { method: "POST", body });
+      const link = typeof payment?.link === "string" ? payment.link.trim() : "";
+      let checkoutUrl;
+      try {
+        checkoutUrl = new URL(link);
+      } catch {
+        checkoutUrl = null;
+      }
+
+      // Flutterwave Standard returns data.link on its v3 hosted-checkout API.
+      // Validate the parsed URL while keeping redirects on Flutterwave's host.
       if (
-        typeof payment?.link !== "string" ||
-        !payment.link.startsWith("https://checkout.flutterwave.com/v3/hosted/pay/")
-      )
-        fail(502, "Flutterwave did not return a valid hosted checkout link");
-      return payment.link;
+        !checkoutUrl ||
+        checkoutUrl.protocol !== "https:" ||
+        checkoutUrl.hostname !== "checkout.flutterwave.com" ||
+        !/^\\/v3\\/hosted\\/pay\\/[A-Za-z0-9_-]+\\/?$/.test(checkoutUrl.pathname)
+      ) {
+        const providerMessage =
+          typeof payment?.message === "string"
+            ? payment.message.trim().slice(0, 160)
+            : "";
+        fail(
+          502,
+          "Flutterwave did not return a valid hosted checkout link" +
+            (providerMessage ? ": " + providerMessage : ". Check the Flutterwave v3 API response and secret key."),
+        );
+      }
+      return checkoutUrl.toString();
     },
     async verify(id) {
       if (!/^\d+$/.test(String(id)))
