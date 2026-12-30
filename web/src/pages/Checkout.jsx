@@ -15,7 +15,6 @@ import { usePlatformSettings } from "../hooks/usePlatformSettings";
 import { PageHeader } from "../components/fooda/ui";
 import { useSavedLocation } from "../components/fooda/LocationGate";
 import { isFarDeliveryArea } from "@/lib/sokotoAreas";
-import { loadFlutterwaveInline } from "@/lib/flutterwaveInline";
 
 export default function Checkout() {
   const { settings, getVASForSubtotal, calculateTotalVAS, getDeliveryFee } =
@@ -36,10 +35,6 @@ export default function Checkout() {
   });
   const [user, setUser] = useState(null);
   const [processing, setProcessing] = useState(false);
-  const [paymentFlow, setPaymentFlow] = useState("inline");
-  const [paymentFlowLocked, setPaymentFlowLocked] = useState(false);
-  const [paymentAttemptStarted, setPaymentAttemptStarted] = useState(false);
-  const [inlineCheckoutId, setInlineCheckoutId] = useState(null);
   const [selectedDrinks, setSelectedDrinks] = useState([]);
   const [promoCode, setPromoCode] = useState("");
   const [referralRewards, setReferralRewards] = useState([]);
@@ -212,9 +207,7 @@ export default function Checkout() {
       return;
     }
     setProcessing(true);
-    let activeCheckoutId;
     try {
-      if (paymentFlow === "inline") await loadFlutterwaveInline();
       const body = payloadFor();
       const fingerprint = JSON.stringify(body);
       let attempt;
@@ -236,7 +229,6 @@ export default function Checkout() {
       )
         await fooda.auth.updateMe({ full_name: formData.customer_name.trim() });
       const checkout = await fooda.checkout.create(body, attempt.key);
-      activeCheckoutId = checkout.id;
       setServerQuote(checkout.snapshot);
       localStorage.setItem(
         "pending_payment",
@@ -250,65 +242,6 @@ export default function Checkout() {
       }
       const confirmationUrl =
         "/OrderConfirmation?checkout_id=" + encodeURIComponent(checkout.id);
-      if (paymentFlow === "inline") {
-        const payment = await fooda.payments.prepareInline(checkout.id);
-        if (payment.status === "paid") {
-          window.location.assign(confirmationUrl);
-          return;
-        }
-        if (payment.status !== "ready")
-          throw new Error("Flutterwave did not prepare this payment");
-        setPaymentFlowLocked(true);
-        let modal;
-        let verificationInProgress = false;
-        modal = window.FlutterwaveCheckout({
-          public_key: payment.public_key,
-          tx_ref: payment.tx_ref,
-          amount: payment.amount,
-          currency: payment.currency,
-          payment_options: payment.payment_options,
-          customer: payment.customer,
-          customizations: payment.customizations,
-          callback: async (result) => {
-            if (verificationInProgress) return;
-            verificationInProgress = true;
-            try {
-              if (
-                result?.transaction_id === undefined ||
-                result.transaction_id === null ||
-                result.transaction_id === ""
-              )
-                throw new Error("Flutterwave did not return a transaction ID");
-              const verification = await fooda.payments.verify(
-                result.transaction_id,
-              );
-              if (
-                !verification.success &&
-                verification.status !== "pending"
-              )
-                throw new Error("Flutterwave could not confirm this payment");
-              modal.close();
-              window.location.assign(confirmationUrl);
-            } catch (error) {
-              verificationInProgress = false;
-              toast.error(error.message || "Unable to verify this payment");
-            }
-          },
-          onclose: (incomplete) => {
-            if (incomplete) {
-              setProcessing(false);
-              toast(
-                "Payment window closed. If you completed a transfer, wait for confirmation before trying again.",
-              );
-            }
-          },
-        });
-        if (!modal || typeof modal.close !== "function")
-          throw new Error("Flutterwave could not open its payment window");
-        setPaymentAttemptStarted(true);
-        setInlineCheckoutId(checkout.id);
-        return;
-      }
       const payment = await fooda.payments.initiate(checkout.id);
       if (payment.redirect_url) {
         window.location.assign(payment.redirect_url);
@@ -324,34 +257,7 @@ export default function Checkout() {
     } catch (e) {
       if (e.status === 409 && e.message.startsWith("Checkout expired"))
         sessionStorage.removeItem("fooda-checkout-attempt");
-      if (
-        e.status === 409 &&
-        e.message.startsWith("An in-app payment attempt already exists")
-      ) {
-        setPaymentFlowLocked(true);
-        setPaymentAttemptStarted(true);
-        if (activeCheckoutId) setInlineCheckoutId(activeCheckoutId);
-      }
       toast.error(e.message || "Unable to start payment");
-      setProcessing(false);
-    }
-  };
-  const checkInlinePaymentStatus = async () => {
-    if (!inlineCheckoutId || processing) return;
-    setProcessing(true);
-    try {
-      const result = await fooda.payments.verifyReturn(inlineCheckoutId);
-      if (result.status === "paid") {
-        window.location.assign(
-          "/OrderConfirmation?checkout_id=" +
-            encodeURIComponent(inlineCheckoutId),
-        );
-        return;
-      }
-      toast("Flutterwave has not confirmed this payment yet.");
-    } catch (error) {
-      toast.error(error.message || "Unable to check payment status");
-    } finally {
       setProcessing(false);
     }
   };
@@ -636,41 +542,15 @@ export default function Checkout() {
             />
           </div>
 
-          <fieldset className="mt-6 rounded-2xl border p-4 f-border-gold">
-            <legend className="px-1 text-[15px] font-semibold text-gray-900">
-              Payment method
-            </legend>
-            <div className="space-y-3">
-              <label className="flex items-start gap-3 text-sm text-gray-800">
-                <input
-                  type="radio"
-                  name="payment-flow"
-                  value="inline"
-                  checked={paymentFlow === "inline"}
-                  onChange={() => setPaymentFlow("inline")}
-                  disabled={processing || paymentFlowLocked}
-                  className="mt-1 accent-amber-600"
-                />
-                <span>Flutterwave checkout in this app</span>
-              </label>
-              <label className="flex items-start gap-3 text-sm text-gray-800">
-                <input
-                  type="radio"
-                  name="payment-flow"
-                  value="hosted"
-                  checked={paymentFlow === "hosted"}
-                  onChange={() => setPaymentFlow("hosted")}
-                  disabled={processing || paymentFlowLocked}
-                  className="mt-1 accent-amber-600"
-                />
-                <span>Flutterwave hosted checkout page</span>
-              </label>
-            </div>
-            <p className="mt-3 text-xs text-gray-500">
-              Available payment options depend on your account. Some bank
-              transfer flows may open a banking app.
+          <div className="mt-6 rounded-2xl border p-4 f-border-gold">
+            <p className="text-[15px] font-semibold text-gray-900">
+              Secure payment by Flutterwave
             </p>
-          </fieldset>
+            <p className="mt-2 text-xs leading-5 text-gray-500">
+              After you continue, you’ll be redirected to Flutterwave’s secure
+              checkout to pay with the methods available on your account.
+            </p>
+          </div>
 
           {/* Order summary */}
           <div className="mt-6 rounded-2xl border p-4 f-border-gold">
@@ -751,23 +631,17 @@ export default function Checkout() {
           {/* Place order */}
           <div className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-100 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <motion.button
-              type={paymentAttemptStarted ? "button" : "submit"}
-              onClick={
-                paymentAttemptStarted ? checkInlinePaymentStatus : undefined
-              }
+              type="submit"
               whileTap={{ scale: 0.98 }}
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
               disabled={
                 processing ||
-                (!paymentAttemptStarted &&
-                  (quoteLoading || !!quoteError || !serverQuote))
+                (quoteLoading || !!quoteError || !serverQuote)
               }
               className="w-full max-w-lg mx-auto h-14 rounded-2xl flex items-center justify-center gap-1 text-[14px] font-semibold uppercase tracking-wide disabled:opacity-70 f-btn-gold"
             >
               {processing ? (
                 "Processing..."
-              ) : paymentAttemptStarted ? (
-                "Check payment status"
               ) : (
                 <>
                   Continue to payment · ₦{total.toLocaleString()}{" "}
