@@ -67,7 +67,7 @@ export function flutterwave(config, { fetchImpl = fetch } = {}) {
         !checkoutUrl ||
         checkoutUrl.protocol !== "https:" ||
         checkoutUrl.hostname !== "checkout.flutterwave.com" ||
-        !/^\\/v3\\/hosted\\/pay\\/[A-Za-z0-9_-]+\\/?$/.test(checkoutUrl.pathname)
+        !/^\/v3\/hosted\/pay\/[A-Za-z0-9_-]+\/?$/.test(checkoutUrl.pathname)
       ) {
         const providerMessage =
           typeof payment?.message === "string"
