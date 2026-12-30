@@ -6,12 +6,8 @@ const tokenStorage = () =>
   typeof window === "undefined"
     ? null
     : createAuthTokenStorage(
-        Capacitor.isNativePlatform()
-          ? window.localStorage
-          : window.sessionStorage,
-        Capacitor.isNativePlatform()
-          ? window.sessionStorage
-          : window.localStorage,
+        window.localStorage,
+        window.sessionStorage,
       );
 export const getToken = () => tokenStorage()?.get() || null;
 function setToken(token) {

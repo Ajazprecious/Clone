@@ -25,26 +25,24 @@ test("auth token persists across reloads in its selected storage and migrates le
   assert.equal(persistent.getItem("fooda-session-v1"), "new-session");
 });
 
-test("different browser tabs keep independent login tokens", () => {
-  const sharedLegacy = memoryStorage({
-    "fooda-session-v1": "old-shared-session",
-  });
+test("browser tabs share the persistent login token", () => {
+  const persistent = memoryStorage();
   const firstTab = memoryStorage();
   const secondTab = memoryStorage();
-  const firstAuth = createAuthTokenStorage(firstTab, sharedLegacy);
-  const secondAuth = createAuthTokenStorage(secondTab, sharedLegacy);
+  const firstAuth = createAuthTokenStorage(persistent, firstTab);
+  const secondAuth = createAuthTokenStorage(persistent, secondTab);
 
-  assert.equal(firstAuth.get(), "old-shared-session");
+  assert.equal(firstAuth.get(), null);
   assert.equal(secondAuth.get(), null);
 
   firstAuth.set("customer-session");
-  secondAuth.set("admin-session");
-  assert.equal(firstAuth.get(), "customer-session");
-  assert.equal(secondAuth.get(), "admin-session");
+  assert.equal(secondAuth.get(), "customer-session");
 
-  firstAuth.set(null);
+  secondAuth.set("admin-session");
+  assert.equal(firstAuth.get(), "admin-session");
+  secondAuth.set(null);
   assert.equal(firstAuth.get(), null);
-  assert.equal(secondAuth.get(), "admin-session");
+  assert.equal(secondAuth.get(), null);
 });
 
 test("logging out clears the selected tab and any legacy auth token", () => {
