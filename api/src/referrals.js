@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { z } from "zod";
 import { tx } from "./db.js";
 import { create, put, record } from "./entities.js";
@@ -8,10 +8,9 @@ import { audit, enqueue, fail, id, major } from "./util.js";
 const codeSchema = z
   .string()
   .trim()
-  .min(6)
-  .max(32)
-  .regex(/^[A-Za-z0-9-]+$/)
+  .regex(/^[A-Za-z0-9]{8}$/)
   .transform((value) => value.toUpperCase());
+const referralCodeCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
 function campaignFor(c) {
   return c.query(
@@ -20,7 +19,10 @@ function campaignFor(c) {
 }
 
 function newReferralCode() {
-  return "RF" + randomBytes(6).toString("hex").toUpperCase();
+  return Array.from(
+    { length: 8 },
+    () => referralCodeCharacters[randomInt(referralCodeCharacters.length)],
+  ).join("");
 }
 
 export async function ensureReferralProfile(c, userId) {

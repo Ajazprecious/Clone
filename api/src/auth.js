@@ -146,7 +146,7 @@ export function authRoutes(db, config, firebaseTokenVerifier) {
     const b = z
       .object({
         id_token: z.string().min(20).max(8192),
-        referral_code: z.string().min(6).max(32).optional(),
+        referral_code: z.string().trim().regex(/^[A-Za-z0-9]{8}$/).optional(),
       })
       .strict()
       .parse(req.body);
@@ -248,7 +248,7 @@ export function authRoutes(db, config, firebaseTokenVerifier) {
       .extend({
         full_name: z.string().min(1).max(100),
         phone: z.string().max(30).default(""),
-        referral_code: z.string().min(6).max(32).optional(),
+        referral_code: z.string().trim().regex(/^[A-Za-z0-9]{8}$/).optional(),
       })
       .strict()
       .parse(req.body);

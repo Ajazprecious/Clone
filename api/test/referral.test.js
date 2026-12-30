@@ -32,6 +32,7 @@ test("referral attribution, durable rewards and review decisions", async () => {
     await tx(db, async (c) => {
       const referrerProfile = await ensureReferralProfile(c, referrerId);
       referrerCode = referrerProfile.referral_code;
+      assert.match(referrerCode, /^[A-Z0-9]{8}$/);
       await ensureReferralProfile(c, referredId);
       await createReferralAttribution(c, referredId, referrerCode);
       await ensureWelcomeReward(c, referredId);
@@ -49,6 +50,10 @@ test("referral attribution, durable rewards and review decisions", async () => {
     await assert.rejects(
       tx(db, (c) => validateReferralCode(c, restaurantCode)),
       { status: 422, message: "Invalid referral code" },
+    );
+    await assert.rejects(
+      tx(db, (c) => validateReferralCode(c, "TOOLONG123")),
+      (error) => error.name === "ZodError",
     );
 
     const welcome = await db.query(
