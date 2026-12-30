@@ -47,7 +47,7 @@ export async function ensureReferralProfile(c, userId) {
 export async function validateReferralCode(c, rawCode) {
   const code = codeSchema.parse(rawCode);
   const result = await c.query(
-    "SELECT p.user_id FROM user_referral_profiles p JOIN users u ON u.id=p.user_id WHERE p.referral_code=$1 AND NOT u.disabled",
+    "SELECT p.user_id FROM user_referral_profiles p JOIN users u ON u.id=p.user_id WHERE p.referral_code=$1 AND u.role='customer' AND NOT u.disabled",
     [code],
   );
   if (!result.rows[0]) fail(422, "Invalid referral code");
@@ -496,19 +496,23 @@ export async function customerRewards(c, userId) {
 
 export function referralRoutes(db, auth, config) {
   const r = Router();
+  const customerOnly = (req, res, next) => {
+    if (req.user.role !== "customer") fail(403, "Customer account required");
+    next();
+  };
   r.post("/validate", async (req, res) => {
     const b = z.object({ referral_code: codeSchema }).strict().parse(req.body);
     await tx(db, (c) => validateReferralCode(c, b.referral_code));
     res.json({ valid: true });
   });
-  r.get("/me", auth, async (req, res) =>
+  r.get("/me", auth, customerOnly, async (req, res) =>
     res.json(
       await tx(db, (c) =>
         customerReferralSummary(c, req.user.id, config.FRONTEND_URL),
       ),
     ),
   );
-  r.get("/rewards", auth, async (req, res) =>
+  r.get("/rewards", auth, customerOnly, async (req, res) =>
     res.json(await tx(db, (c) => customerRewards(c, req.user.id))),
   );
   return r;

@@ -11,13 +11,14 @@ import {
   issueReferralReward,
   openReferralReview,
   qualifyReferral,
+  validateReferralCode,
 } from "../src/referrals.js";
 
-async function addUser(db, email) {
+async function addUser(db, email, role = "customer") {
   const userId = id();
   await db.query(
-    "INSERT INTO users(id,email,password_hash,full_name,verified) VALUES($1,$2,'hash','Test',true)",
-    [userId, email],
+    "INSERT INTO users(id,email,password_hash,full_name,verified,role) VALUES($1,$2,'hash','Test',true,$3)",
+    [userId, email, role],
   );
   return userId;
 }
@@ -36,6 +37,19 @@ test("referral attribution, durable rewards and review decisions", async () => {
       await ensureWelcomeReward(c, referredId);
       await ensureWelcomeReward(c, referredId);
     });
+    const restaurantId = await addUser(
+      db,
+      "restaurant-referrer@example.test",
+      "restaurant",
+    );
+    const restaurantCode = await tx(
+      db,
+      async (c) => (await ensureReferralProfile(c, restaurantId)).referral_code,
+    );
+    await assert.rejects(
+      tx(db, (c) => validateReferralCode(c, restaurantCode)),
+      { status: 422, message: "Invalid referral code" },
+    );
 
     const welcome = await db.query(
       "SELECT * FROM referral_rewards WHERE user_id=$1 AND reward_type='welcome'",

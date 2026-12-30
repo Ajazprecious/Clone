@@ -13,7 +13,7 @@ import InAppNotifier from './components/customer/InAppNotifier';
 import AdminShell, { ADMIN_PAGES } from './components/admin/AdminShell';
 
 // Customer-facing pages that show the in-app notification banner.
-const CUSTOMER_BANNER_PAGES = ['CustomerHome', 'Promos', 'RestaurantDetail', 'Cart', 'Checkout', 'OrderConfirmation', 'OrderHistory', 'CustomerSettings', 'LiveChat', 'Chefs', 'ChefDetail', 'CustomerSupport', 'DeleteAccount'];
+const CUSTOMER_BANNER_PAGES = ['CustomerHome', 'Promos', 'RestaurantDetail', 'Cart', 'Checkout', 'OrderConfirmation', 'OrderHistory', 'CustomerSettings', 'Referral', 'LiveChat', 'Chefs', 'ChefDetail', 'CustomerSupport', 'DeleteAccount'];
 
 export default function Layout({ children, currentPageName }) {
   const [user, setUser] = useState(null);
@@ -54,7 +54,7 @@ export default function Layout({ children, currentPageName }) {
   }
 
   // Pages that don't need layout
-  const noLayoutPages = ['Chefs', 'ChefDetail', 'ChefSetup', 'SuperAdminChefs', 'SuperAdminDashboard', 'SuperAdminRestaurants', 'SuperAdminUsers', 'SuperAdminOrders', 'SuperAdminMessages', 'SuperAdminRiders', 'SuperAdminDrinks', 'SuperAdminDrinkOrders', 'SuperAdminCancelledOrders', 'SuperAdminReports', 'SuperAdminRiderComplaints', 'AdminLiveChat', 'SuperAdminMenuMarketing', 'SuperAdminSupport', 'LiveChat', 'Home', 'Onboarding', 'CustomerHome', 'Promos', 'RestaurantDetail', 'Cart', 'Checkout', 'OrderConfirmation', 'OrderHistory', 'Notifications', 'CustomerSupport', 'Profile', 'DeleteAccount', 'RiderHome', 'RiderDashboard', 'RiderDelivery', 'PaymentVerification', 'CustomerSettings'];
+  const noLayoutPages = ['Chefs', 'ChefDetail', 'ChefSetup', 'SuperAdminChefs', 'SuperAdminDashboard', 'SuperAdminRestaurants', 'SuperAdminUsers', 'SuperAdminOrders', 'SuperAdminMessages', 'SuperAdminRiders', 'SuperAdminDrinks', 'SuperAdminDrinkOrders', 'SuperAdminCancelledOrders', 'SuperAdminReports', 'SuperAdminRiderComplaints', 'AdminLiveChat', 'SuperAdminMenuMarketing', 'SuperAdminSupport', 'LiveChat', 'Home', 'Onboarding', 'CustomerHome', 'Promos', 'Referral', 'RestaurantDetail', 'Cart', 'Checkout', 'OrderConfirmation', 'OrderHistory', 'Notifications', 'CustomerSupport', 'Profile', 'DeleteAccount', 'RiderHome', 'RiderDashboard', 'RiderDelivery', 'PaymentVerification', 'CustomerSettings'];
   if (noLayoutPages.includes(currentPageName)) {
     return (
       <div className="min-h-screen bg-white dark:bg-background">
