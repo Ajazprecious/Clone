@@ -86,6 +86,9 @@ export async function sendToken(c, u, purpose, config) {
 export function authRoutes(db, config, firebaseTokenVerifier) {
   const r = Router();
   const auth = authMiddleware(db);
+  const superAdminEmail = String(
+    config.SUPER_ADMIN_EMAIL || "foodanaija@gmail.com",
+  ).toLowerCase().trim();
   async function verifyFirebaseToken(idToken) {
     if (firebaseTokenVerifier) return firebaseTokenVerifier(idToken);
     if (!config.FIREBASE_PROJECT_ID)
@@ -217,7 +220,12 @@ export function authRoutes(db, config, firebaseTokenVerifier) {
       if (!found) fail(503, "Unable to create the Google account");
       if (isNewAccount) {
         await ensureReferralProfile(c, found.id);
-        await createReferralAttribution(c, found.id, b.referral_code);
+        await createReferralAttribution(
+          c,
+          found.id,
+          b.referral_code,
+          superAdminEmail,
+        );
         await ensureWelcomeReward(c, found.id);
       }
       if (found.disabled) fail(403, "This account is disabled");
@@ -264,6 +272,7 @@ export function authRoutes(db, config, firebaseTokenVerifier) {
           c,
           result.rows[0].id,
           b.referral_code,
+          superAdminEmail,
         );
         if (skipDevVerification)
           await c.query("UPDATE users SET verified=true WHERE id=$1", [

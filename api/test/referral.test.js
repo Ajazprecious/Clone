@@ -51,6 +51,25 @@ test("referral attribution, durable rewards and review decisions", async () => {
       tx(db, (c) => validateReferralCode(c, restaurantCode)),
       { status: 422, message: "Invalid referral code" },
     );
+    const superAdminId = await addUser(
+      db,
+      "foodanaija@gmail.com",
+      "admin",
+    );
+    const superAdminCode = await tx(
+      db,
+      async (c) => (await ensureReferralProfile(c, superAdminId)).referral_code,
+    );
+    await assert.rejects(
+      tx(db, (c) => validateReferralCode(c, superAdminCode)),
+      { status: 422, message: "Invalid referral code" },
+    );
+    assert.equal(
+      await tx(db, (c) =>
+        validateReferralCode(c, superAdminCode, "foodanaija@gmail.com"),
+      ),
+      superAdminId,
+    );
     await assert.rejects(
       tx(db, (c) => validateReferralCode(c, "TOOLONG123")),
       (error) => error.name === "ZodError",

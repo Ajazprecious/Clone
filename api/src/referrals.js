@@ -46,20 +46,25 @@ export async function ensureReferralProfile(c, userId) {
   fail(503, "Unable to allocate a referral code");
 }
 
-export async function validateReferralCode(c, rawCode) {
+export async function validateReferralCode(c, rawCode, allowedAdminEmail) {
   const code = codeSchema.parse(rawCode);
   const result = await c.query(
-    "SELECT p.user_id FROM user_referral_profiles p JOIN users u ON u.id=p.user_id WHERE p.referral_code=$1 AND u.role='customer' AND NOT u.disabled",
-    [code],
+    "SELECT p.user_id FROM user_referral_profiles p JOIN users u ON u.id=p.user_id WHERE p.referral_code=$1 AND NOT u.disabled AND (u.role='customer' OR (u.role='admin' AND lower(u.email)=lower($2)))",
+    [code, allowedAdminEmail || null],
   );
   if (!result.rows[0]) fail(422, "Invalid referral code");
   return result.rows[0].user_id;
 }
 
-export async function createReferralAttribution(c, referredUserId, rawCode) {
+export async function createReferralAttribution(
+  c,
+  referredUserId,
+  rawCode,
+  allowedAdminEmail,
+) {
   if (!rawCode) return null;
   const code = codeSchema.parse(rawCode);
-  const referrerId = await validateReferralCode(c, code);
+  const referrerId = await validateReferralCode(c, code, allowedAdminEmail);
   if (referrerId === referredUserId) fail(422, "Self-referrals are not allowed");
   const inserted = await c.query(
     "INSERT INTO referrals(id,referrer_user_id,referred_user_id,referral_code) VALUES($1,$2,$3,$4) ON CONFLICT(referred_user_id) DO NOTHING RETURNING *",
@@ -498,13 +503,22 @@ export async function customerRewards(c, userId) {
 
 export function referralRoutes(db, auth, config) {
   const r = Router();
+  const superAdminEmail = String(
+    config.SUPER_ADMIN_EMAIL || "foodanaija@gmail.com",
+  ).toLowerCase().trim();
   const customerOnly = (req, res, next) => {
-    if (req.user.role !== "customer") fail(403, "Customer account required");
+    const isSuperAdmin =
+      req.user.role === "admin" &&
+      String(req.user.email || "").toLowerCase() === superAdminEmail;
+    if (req.user.role !== "customer" && !isSuperAdmin)
+      fail(403, "Customer account required");
     next();
   };
   r.post("/validate", async (req, res) => {
     const b = z.object({ referral_code: codeSchema }).strict().parse(req.body);
-    await tx(db, (c) => validateReferralCode(c, b.referral_code));
+    await tx(db, (c) =>
+      validateReferralCode(c, b.referral_code, superAdminEmail),
+    );
     res.json({ valid: true });
   });
   r.get("/me", auth, customerOnly, async (req, res) =>
