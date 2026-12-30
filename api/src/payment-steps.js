@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { tx } from "./db.js";
 import { fail } from "./util.js";
+import { finalizePayment } from "./commerce.js";
 
 const checkoutId = z.string().min(1).max(200);
 export function registerPaymentSteps(app, { db, config, provider, auth }) {
@@ -76,7 +77,7 @@ export function registerPaymentSteps(app, { db, config, provider, auth }) {
 
   app.post("/api/payments/initiate", auth, async (req, res) => {
     const b = z.object({ checkout_id: checkoutId }).strict().parse(req.body);
-    const checkout = await tx(db, async (c) => {
+    let checkout = await tx(db, async (c) => {
       const current = await owned(c, b.checkout_id, req.user, true);
       if (current.status === "paid")
         return {
@@ -106,10 +107,7 @@ export function registerPaymentSteps(app, { db, config, provider, auth }) {
             409,
             "An in-app payment attempt already exists. Continue with in-app payment or check its status.",
           );
-        fail(
-          409,
-          "A payment attempt already exists for this checkout. Check its status before creating a new checkout.",
-        );
+        return { checkout: current, retry_unknown: true };
       }
 
       if (!config.FLW_SECRET_KEY?.trim())
@@ -133,6 +131,40 @@ export function registerPaymentSteps(app, { db, config, provider, auth }) {
       );
       return { checkout: current };
     });
+
+    if (checkout.retry_unknown) {
+      const current = checkout.checkout;
+      let transaction;
+      try {
+        transaction = await provider.byReference(current.tx_ref);
+      } catch (error) {
+        if (error.status !== 409) throw error;
+      }
+      if (transaction?.status === "successful") {
+        await finalizePayment(db, transaction.id, req.user, provider);
+        return res
+          .set("Cache-Control", "no-store")
+          .json({
+            redirect_url:
+              "/OrderConfirmation?checkout_id=" +
+              encodeURIComponent(current.id),
+          });
+      }
+      if (transaction?.status === "pending")
+        fail(
+          409,
+          "The previous Flutterwave payment is pending. Wait for confirmation before retrying.",
+        );
+      await db.query(
+        "DELETE FROM checkout_payment_attempts WHERE checkout_id=$1",
+        [current.id],
+      );
+      await db.query(
+        "INSERT INTO checkout_payment_attempts(checkout_id,method,response) VALUES($1,'hosted_checkout',$2)",
+        [current.id, { status: "initializing" }],
+      );
+      checkout = { checkout: current };
+    }
 
     if (checkout.redirect_url)
       return res
