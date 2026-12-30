@@ -3,7 +3,7 @@ import { equal, fail } from "./util.js";
 const base = "https://api.flutterwave.com/v3";
 
 export function flutterwave(config, { fetchImpl = fetch } = {}) {
-  async function request(path, { method = "GET", body } = {}) {
+  async function request(path, { method = "GET", body, includeEnvelope = false } = {}) {
     const secret = config.FLW_SECRET_KEY?.trim();
     if (!secret) fail(503, "Configure the Flutterwave v3 secret key");
     const response = await fetchImpl(base + path, {
@@ -34,7 +34,7 @@ export function flutterwave(config, { fetchImpl = fetch } = {}) {
           (providerMessage || "Check the v3 secret key and payment settings."),
       );
     }
-    return result.data;
+    return includeEnvelope ? result : result.data;
   }
 
   function transaction(data) {
@@ -52,7 +52,12 @@ export function flutterwave(config, { fetchImpl = fetch } = {}) {
 
   return {
     async createHostedPayment(body) {
-      const payment = await request("/payments", { method: "POST", body });
+      const response = await request("/payments", {
+        method: "POST",
+        body,
+        includeEnvelope: true,
+      });
+      const payment = response?.data;
       const link = typeof payment?.link === "string" ? payment.link.trim() : "";
       let checkoutUrl;
       try {
@@ -70,8 +75,8 @@ export function flutterwave(config, { fetchImpl = fetch } = {}) {
         !/^\/v3\/hosted\/pay\/[A-Za-z0-9_-]+\/?$/.test(checkoutUrl.pathname)
       ) {
         const providerMessage =
-          typeof payment?.message === "string"
-            ? payment.message.trim().slice(0, 160)
+          typeof response?.message === "string"
+            ? response.message.trim().slice(0, 160)
             : "";
         fail(
           502,
