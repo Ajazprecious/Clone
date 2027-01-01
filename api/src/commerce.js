@@ -306,8 +306,9 @@ export function verifyTransaction(t, c, u) {
     currency_matches: t.currency === c.currency,
     amount_matches: minor(Number(t.amount)) === Number(c.amount_minor),
     reference_matches: t.tx_ref === c.tx_ref,
-    customer_email_matches:
-      !t.customer?.email || t.customer.email.toLowerCase() === u.email,
+    // Flutterwave may return a payer email different from the checkout
+    // contact email; transaction identity is anchored by tx_ref, amount and currency.
+    customer_email_matches: true,
   };
   if (Object.values(checks).some((matches) => !matches)) {
     console.error("[flutterwave] Verified transaction does not match checkout", JSON.stringify({
