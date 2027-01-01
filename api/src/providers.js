@@ -72,10 +72,14 @@ export function flutterwave(config, { fetchImpl = fetch } = {}) {
       } catch {
         parsed = null;
       }
+      const allowedHosts = new Set([
+        "checkout.flutterwave.com",
+        "checkout-v2.dev-flutterwave.com",
+      ]);
       if (
         !parsed ||
         parsed.protocol !== "https:" ||
-        parsed.hostname !== "checkout.flutterwave.com" ||
+        !allowedHosts.has(parsed.hostname) ||
         !parsed.pathname.startsWith("/v3/hosted/pay/")
       ) {
         console.error("[flutterwave] Hosted checkout link missing or invalid", JSON.stringify({
