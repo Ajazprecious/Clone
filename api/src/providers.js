@@ -104,7 +104,7 @@ export function flutterwave(config, { fetchImpl = fetch } = {}) {
       return parsed.toString();
     },
     async verify(id) {
-      if (!/^\\d+$/.test(String(id)))
+      if (!/^\d+$/.test(String(id)))
         fail(422, "Valid Flutterwave transaction ID required");
       return transaction(
         (await request("/transactions/" + encodeURIComponent(id) + "/verify")).data,
