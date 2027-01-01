@@ -302,13 +302,26 @@ export function checkoutView(c) {
 }
 export function verifyTransaction(t, c, u) {
   if (t.status !== "successful") fail(409, "Payment is not complete");
-  if (
-    t.currency !== c.currency ||
-    minor(Number(t.amount)) !== Number(c.amount_minor) ||
-    t.tx_ref !== c.tx_ref ||
-    (t.customer?.email && t.customer.email.toLowerCase() !== u.email)
-  )
+  const checks = {
+    currency_matches: t.currency === c.currency,
+    amount_matches: minor(Number(t.amount)) === Number(c.amount_minor),
+    reference_matches: t.tx_ref === c.tx_ref,
+    customer_email_matches:
+      !t.customer?.email || t.customer.email.toLowerCase() === u.email,
+  };
+  if (Object.values(checks).some((matches) => !matches)) {
+    console.error("[flutterwave] Verified transaction does not match checkout", JSON.stringify({
+      checks,
+      provider_currency: t.currency || null,
+      checkout_currency: c.currency || null,
+      provider_amount: t.amount ?? null,
+      checkout_amount_minor: Number(c.amount_minor),
+      provider_reference_present: Boolean(t.tx_ref),
+      checkout_reference_present: Boolean(c.tx_ref),
+      provider_customer_email_present: Boolean(t.customer?.email),
+    }));
     fail(409, "Payment does not match checkout");
+  }
 }
 export async function finalizePayment(db, transactionId, user, provider) {
   if (!/^\d+$/.test(String(transactionId)))
